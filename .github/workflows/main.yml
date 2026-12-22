@@ -28,8 +28,10 @@ jobs:
         uses: jurplel/install-qt-action@v4
       - name: Build
         run: |
-          cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release
+          cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release -DFROG_BUILD_TESTS=ON
           cmake --build build  --config Release --target package
+      - name: Test
+        run: ctest --test-dir build --build-config Release --output-on-failure
       # ship artifacts each os
       - uses: actions/upload-artifact@v7
         with:

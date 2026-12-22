@@ -53,17 +53,36 @@ Linux Version: [https://youtu.be/NKV_E7RWcxo](https://youtu.be/NKV_E7RWcxo)
 Download in Release Page.
 
 ### How to Build
+Requirements: CMake 3.18+, a C++ compiler, Qt 6 (Core, Gui, Widgets) and git (the tests download RapidCheck at configure time).
 
-1. Make sure you have Qt Creator
-2. Open FrogArchiver.pro with Qt Creator (You can found in [src](/src/)).
-3. Build
-4. To run it with double click, you must complete the binary version with qt library.
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
 
-Alternative
+If CMake cannot find Qt, pass `-DCMAKE_PREFIX_PATH=<path to Qt 6>`. Run the resulting `frogarchiver` binary from the `build` directory (on Windows and macOS it may be in a `src` or `Release` subfolder). To run it outside the build tree, bundle the Qt libraries with it (`windeployqt` or `macdeployqt`).
 
-3. Run
+To create installable packages (`.zip`, `.tar.gz`, `.dmg`):
 
-### Created by :
+```sh
+cmake --build build --config Release --target package
+```
+
+You can also open the root `CMakeLists.txt` in Qt Creator or another CMake-aware IDE.
+
+### How to Develop
+* Source code is in [src](/src/). Business logic without GUI dependencies is in the `frogarchiver_core` library, which the app and the tests share.
+* Tests are in [tests](/tests/). Every `tests/tst_*.cpp` file is registered automatically. They use Qt Test and RapidCheck for property tests. Tests are off by default, so enable them:
+
+```sh
+cmake -S . -B build -DFROG_BUILD_TESTS=ON
+cmake --build build --config Release
+ctest --test-dir build --build-config Release --output-on-failure
+```
+
+* The version comes from git tags, with `1.0.0` as the fallback when no tag is available.
+* API docs are generated with Doxygen (`doxygen Doxyfile`, output in `out/html`).
+* CI builds, tests and packages on Linux, Windows and macOS for pushes and pull requests to `main`. See [CONTRIBUTING.md](CONTRIBUTING.md).### Created by :
 
 * Adam Rotal Yuliandaru
 * Ade Surya Ramadhani
