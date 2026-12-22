@@ -1,5 +1,5 @@
 var searchData=
 [
-  ['decoder_0',['decoder',['../classHuffmanDecoding.html#aff5b1e4484d1240d3f35c4e399bfea48',1,'HuffmanDecoding']]],
-  ['demo_20here_1',['Watch Demo Here',['../index.html#autotoc_md3',1,'']]]
+  ['encoder_0',['encoder',['../classHuffmanEncoding.html#a01fb36a8d8e733d96fee55c040c1d63e',1,'HuffmanEncoding']]],
+  ['extractwindow_1',['ExtractWindow',['../classExtractWindow.html',1,'']]]
 ];

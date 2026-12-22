@@ -1,6 +1,4 @@
 var searchData=
 [
-  ['to_20build_0',['How to Build',['../index.html#autotoc_md8',1,'']]],
-  ['to_20run_1',['How to Run',['../index.html#autotoc_md7',1,'']]],
-  ['tree_2',['Tree',['../classTree.html',1,'']]]
+  ['v_201_200_0',['Frog Archiver v.1.0',['../index.html#autotoc_md1',1,'']]]
 ];

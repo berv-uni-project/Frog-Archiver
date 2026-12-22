@@ -107,20 +107,20 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span>  Q_OBJECT</div>
 <div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="keyword">public</span>:</div>
 <div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>  <a class="code hl_function" href="classHuffmanEncoding.html#aabefe52c4fd81e4665eb043b25537744">HuffmanEncoding</a>();</div>
-<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>  <span class="keyword">static</span> <span class="keywordtype">int</span> bit_pos; <span class="comment">// byte block (0-7)</span></div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span>  <span class="keyword">static</span> <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> temp_char;</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>  <span class="keywordtype">void</span> setInputFile(QStringList input) { inf = input; }</div>
-<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <span class="keywordtype">void</span> setOutputFile(QString output) { of = output; }</div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <span class="keywordtype">void</span> setTotalSize(int64_t totalsizeInput) { totalsize = totalsizeInput; }</div>
-<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
-<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classHuffmanEncoding.html#a01fb36a8d8e733d96fee55c040c1d63e">encoder</a>();</div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span> </div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="keywordtype">void</span> run() { <a class="code hl_function" href="classHuffmanEncoding.html#a01fb36a8d8e733d96fee55c040c1d63e">encoder</a>(); }</div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span> </div>
-<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span>  <span class="keywordtype">void</span> setInputFile(QStringList input) { inf = input; }</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span>  <span class="keywordtype">void</span> setOutputFile(QString output) { of = output; }</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span>  <span class="keywordtype">void</span> setTotalSize(int64_t totalsizeInput) { totalsize = totalsizeInput; }</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span> </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <span class="keywordtype">void</span> <a class="code hl_function" href="classHuffmanEncoding.html#a01fb36a8d8e733d96fee55c040c1d63e">encoder</a>();</div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>  <span class="keywordtype">void</span> run() { <a class="code hl_function" href="classHuffmanEncoding.html#a01fb36a8d8e733d96fee55c040c1d63e">encoder</a>(); }</div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span> </div>
+<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span>  <span class="keywordtype">int</span> bit_pos = 0; <span class="comment">// byte block (0-7)</span></div>
+<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span>  <span class="keywordtype">unsigned</span> <span class="keywordtype">char</span> temp_char = <span class="charliteral">&#39;\0&#39;</span>;</div>
+<div class="line"><a id="l00027" name="l00027"></a><span class="lineno">   27</span> </div>
 <div class="line"><a id="l00028" name="l00028"></a><span class="lineno">   28</span>  QStringList inf;</div>
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno">   29</span>  QString of;</div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>  int64_t totalsize;</div>
@@ -136,11 +136,12 @@ $(function(){ initResizable(false); });
 <div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>  <span class="keywordtype">void</span> progressChanged(QString info);</div>
 <div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span>  <span class="keywordtype">void</span> progressCounted(<span class="keywordtype">int</span> progress);</div>
 <div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span>  <span class="keywordtype">void</span> setEnabled(<span class="keywordtype">bool</span> enable);</div>
-<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>};</div>
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span>  <span class="keywordtype">void</span> errorOccurred(QString message);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span>};</div>
 </div>
 <div class="ttc" id="aclassHuffmanEncoding_html"><div class="ttname"><a href="classHuffmanEncoding.html">HuffmanEncoding</a></div><div class="ttdef"><b>Definition</b> huffmanencoding.h:10</div></div>
-<div class="ttc" id="aclassHuffmanEncoding_html_a01fb36a8d8e733d96fee55c040c1d63e"><div class="ttname"><a href="classHuffmanEncoding.html#a01fb36a8d8e733d96fee55c040c1d63e">HuffmanEncoding::encoder</a></div><div class="ttdeci">void encoder()</div><div class="ttdef"><b>Definition</b> huffmanencoding.cpp:54</div></div>
-<div class="ttc" id="aclassHuffmanEncoding_html_aabefe52c4fd81e4665eb043b25537744"><div class="ttname"><a href="classHuffmanEncoding.html#aabefe52c4fd81e4665eb043b25537744">HuffmanEncoding::HuffmanEncoding</a></div><div class="ttdeci">HuffmanEncoding()</div><div class="ttdef"><b>Definition</b> huffmanencoding.cpp:17</div></div>
+<div class="ttc" id="aclassHuffmanEncoding_html_a01fb36a8d8e733d96fee55c040c1d63e"><div class="ttname"><a href="classHuffmanEncoding.html#a01fb36a8d8e733d96fee55c040c1d63e">HuffmanEncoding::encoder</a></div><div class="ttdeci">void encoder()</div><div class="ttdef"><b>Definition</b> huffmanencoding.cpp:52</div></div>
+<div class="ttc" id="aclassHuffmanEncoding_html_aabefe52c4fd81e4665eb043b25537744"><div class="ttname"><a href="classHuffmanEncoding.html#aabefe52c4fd81e4665eb043b25537744">HuffmanEncoding::HuffmanEncoding</a></div><div class="ttdeci">HuffmanEncoding()</div><div class="ttdef"><b>Definition</b> huffmanencoding.cpp:15</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

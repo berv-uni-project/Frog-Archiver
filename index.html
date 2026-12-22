@@ -128,19 +128,26 @@ How to Run</h2>
 <p>Download in Release Page.</p>
 <h2><a class="anchor" id="autotoc_md8"></a>
 How to Build</h2>
-<ol type="1">
-<li>Make sure you have Qt Creator</li>
-<li>Open FrogArchiver.pro with Qt Creator (You can found in <a href="/src/">src</a>).</li>
-<li>Build</li>
-<li>To run it with double click, you must complete the binary version with qt library.</li>
-</ol>
-<p>Alternative</p>
-<ol type="1">
-<li>Run</li>
-</ol>
+<p>Requirements: CMake 3.18+, a C++ compiler, Qt 6 (Core, Gui, Widgets) and git (the tests download RapidCheck at configure time).</p>
+<div class="fragment"><div class="line">cmake -S . -B build -DCMAKE_BUILD_TYPE=Release</div>
+<div class="line">cmake --build build --config Release</div>
+</div><!-- fragment --><p>If CMake cannot find Qt, pass <code>-DCMAKE_PREFIX_PATH=&lt;path to Qt 6&gt;</code>. Run the resulting <code>frogarchiver</code> binary from the <code>build</code> directory (on Windows and macOS it may be in a <code>src</code> or <code>Release</code> subfolder). To run it outside the build tree, bundle the Qt libraries with it (<code>windeployqt</code> or <code>macdeployqt</code>).</p>
+<p>To create installable packages (<code>.zip</code>, <code>.tar.gz</code>, <code>.dmg</code>):</p>
+<div class="fragment"><div class="line">cmake --build build --config Release --target package</div>
+</div><!-- fragment --><p>You can also open the root <code>CMakeLists.txt</code> in Qt Creator or another CMake-aware IDE.</p>
 <h2><a class="anchor" id="autotoc_md9"></a>
-Created by :</h2>
+How to Develop</h2>
 <ul>
+<li>Source code is in <a href="/src/">src</a>. Business logic without GUI dependencies is in the <code>frogarchiver_core</code> library, which the app and the tests share.</li>
+<li>Tests are in <a href="/tests/">tests</a>. Every <code>tests/tst_*.cpp</code> file is registered automatically. They use Qt Test and RapidCheck for property tests. Tests are off by default, so enable them:</li>
+</ul>
+<div class="fragment"><div class="line">cmake -S . -B build -DFROG_BUILD_TESTS=ON</div>
+<div class="line">cmake --build build --config Release</div>
+<div class="line">ctest --test-dir build --build-config Release --output-on-failure</div>
+</div><!-- fragment --><ul>
+<li>The version comes from git tags, with <code>1.0.0</code> as the fallback when no tag is available.</li>
+<li>API docs are generated with Doxygen (<code>doxygen Doxyfile</code>, output in <code>out/html</code>).</li>
+<li>CI builds, tests and packages on Linux, Windows and macOS for pushes and pull requests to <code>main</code>. See <a class="el" href="md_CONTRIBUTING.html">CONTRIBUTING.md</a>.### Created by :</li>
 <li>Adam Rotal Yuliandaru</li>
 <li>Ade Surya Ramadhani</li>
 <li>Bervianto Leo Pratama</li>

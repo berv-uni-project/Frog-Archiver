@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['compresswindow_0',['CompressWindow',['../classCompressWindow.html',1,'']]],
-  ['contributing_1',['Contributing',['../md_CONTRIBUTING.html',1,'']]],
-  ['created_20by_20_3a_2',['Created by :',['../index.html#autotoc_md9',1,'']]]
+  ['decoder_0',['decoder',['../classHuffmanDecoding.html#aff5b1e4484d1240d3f35c4e399bfea48',1,'HuffmanDecoding']]],
+  ['demo_20here_1',['Watch Demo Here',['../index.html#autotoc_md3',1,'']]],
+  ['develop_2',['How to Develop',['../index.html#autotoc_md9',1,'']]]
 ];
