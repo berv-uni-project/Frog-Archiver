@@ -2,14 +2,12 @@
 #include "huffmantree.h"
 #include "prioqueue.h"
 
+#include <QFile>
 #include <QFileInfo>
 #include <QElapsedTimer>
 #include <cmath>
 
 using namespace std;
-
-int HuffmanEncoding::bit_pos = 0;
-unsigned char HuffmanEncoding::temp_char = '\0';
 
 /**
  * Emptry constructor
@@ -56,13 +54,20 @@ void HuffmanEncoding::encoder() {
   timer.start();
   tempsize = 0;
   activefile = "";
+  bit_pos = 0;
+  temp_char = '\0';
+  ratat.clear();
+  entropit.clear();
+  const int64_t safeTotal = totalsize > 0 ? totalsize : 1;
 
   // Setting output file
   string ofile = of.toStdString();
   ofstream outfile(ofile.c_str(), ios::out | ios::binary);
 
   if (!outfile) {
-    exit(1);
+    emit errorOccurred(tr("Cannot open output file : %1").arg(of));
+    emit setEnabled(true);
+    return;
   }
 
   outfile.put(inf.size());
@@ -74,7 +79,11 @@ void HuffmanEncoding::encoder() {
     string ifile = (*it).toStdString();
     ifstream infile(ifile.c_str(), ios::in | ios::binary);
     if (!infile) {
-      exit(1);
+      outfile.close();
+      QFile::remove(of);
+      emit errorOccurred(tr("Cannot open input file : %1").arg(*it));
+      emit setEnabled(true);
+      return;
     }
 
     // initialisasi frekuensi kemunculan huruf
@@ -127,42 +136,53 @@ void HuffmanEncoding::encoder() {
       }
     }
 
-    do {
-      t1 = q.pop();
-      if (!q.isEmpty()) {
-        t2 = q.pop();
-        t_temp = new Tree;
-        (*t_temp).set_freq((*t1).get_freq() + (*t2).get_freq());
-        (*t_temp).set_left((*t1).get_root());
-        (*t_temp).set_right((*t2).get_root());
-        q.push(t_temp);
-      }
-    } while (!q.isEmpty());
-
-    // simpan huffman string ke H_table
-    unsigned int total_chars = (*t1).get_freq();
     string H_table[256];
-    // initialisasi perhitungan entropi
     double sum = 0, peluang = 0, entropi = 0, tempCount = 0;
-    unsigned char uc;
-    for (unsigned short us = 0; us < 256; ++us) {
-      H_table[us] = "";
-      if (f[us] > 0) {
-        uc = static_cast<unsigned char>(us);
-        (*t1).huffman((*t1).get_root(), uc, "", H_table[us]);
-        sum += H_table[us].size() * f[us];
-        peluang = (double)f[us] / total_chars;
-        tempCount = log2(peluang);
-        entropi += ((-1) * peluang * tempCount);
+    unsigned int total_chars = 0;
+    int distinct = 0;
+    for (int i = 0; i < 256; ++i) {
+      if (f[i] > 0) {
+        ++distinct;
+        total_chars += f[i];
+      }
+    }
+
+    if (distinct > 0) {
+      do {
+        t1 = q.pop();
+        if (!q.isEmpty()) {
+          t2 = q.pop();
+          t_temp = new Tree;
+          (*t_temp).set_freq((*t1).get_freq() + (*t2).get_freq());
+          (*t_temp).set_left((*t1).get_root());
+          (*t_temp).set_right((*t2).get_root());
+          q.push(t_temp);
+        }
+      } while (!q.isEmpty());
+
+      // simpan huffman string ke H_table
+      unsigned char uc;
+      for (unsigned short us = 0; us < 256; ++us) {
+        if (f[us] > 0) {
+          // A single distinct byte is a one-leaf tree: no data bits.
+          if (distinct > 1) {
+            uc = static_cast<unsigned char>(us);
+            (*t1).huffman((*t1).get_root(), uc, "", H_table[us]);
+          }
+          sum += H_table[us].size() * f[us];
+          peluang = (double)f[us] / total_chars;
+          tempCount = log2(peluang);
+          entropi += ((-1) * peluang * tempCount);
+        }
       }
     }
     entropit.push_back(entropi);
 
-    double rata = (double)sum / total_chars;
+    double rata = total_chars > 0 ? (double)sum / total_chars : 0.0;
     ratat.push_back(rata);
 
-    unsigned char ch2;
-    while (infile.get(c)) {
+    unsigned char ch2 = 0;
+    while (distinct > 1 && infile.get(c)) {
       ch = c;
       // tulis huffman string ke file output bit per bit
       for (unsigned int i = 0; i < H_table[ch].size(); ++i) {
@@ -175,14 +195,16 @@ void HuffmanEncoding::encoder() {
       }
     }
 
-    ch2 = 2; // send EOF
-    huffmanWrite(ch2, outfile);
+    if (distinct > 1) {
+      ch2 = 2; // send EOF
+      huffmanWrite(ch2, outfile);
+    }
 
     // Change Proccess
     QFileInfo thisfile(*it);
     activefile = *it;
     tempsize += thisfile.size();
-    int64_t progress = 100 * tempsize / totalsize;
+    int64_t progress = 100 * tempsize / safeTotal;
     emit progressChanged(QString("%1 ... %2%").arg(*it).arg(progress));
     emit progressCounted(progress);
 
@@ -202,7 +224,7 @@ void HuffmanEncoding::encoder() {
   emit progressChanged(
       tr("Compressed File Size : %1 byte").arg(compresssize));
   emit progressChanged(
-      tr("Compress Ratio : %1%").arg(100 * compresssize / totalsize));
+      tr("Compress Ratio : %1%").arg(100 * compresssize / safeTotal));
   QList<double>::iterator il = ratat.begin();
   int i = 1;
   while (il != ratat.end()) {

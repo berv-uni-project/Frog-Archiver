@@ -42,4 +42,5 @@ signals:
   void progressChanged(QString info);
   void progressCounted(int progress);
   void setEnabled(bool enable);
+  void errorOccurred(QString message);
 };

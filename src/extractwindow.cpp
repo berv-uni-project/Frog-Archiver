@@ -20,6 +20,7 @@ ExtractWindow::ExtractWindow(QWidget *parent)
           [this] { ui->progressBar->setHidden(true); });
 
   connect(huffmanDecoding, &HuffmanDecoding::progressChanged, ui->textEdit, &QTextEdit::append);
+  connect(huffmanDecoding, &HuffmanDecoding::errorOccurred, ui->textEdit, &QTextEdit::append);
   connect(huffmanDecoding, &HuffmanDecoding::progressCounted, ui->progressBar, &QProgressBar::setValue);
   connect(huffmanDecoding, &HuffmanDecoding::setEnabled, ui->extractButton, &QPushButton::setEnabled);
   connect(huffmanDecoding, &HuffmanDecoding::setEnabled, ui->inputButton, &QPushButton::setEnabled);

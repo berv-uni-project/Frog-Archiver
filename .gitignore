@@ -39,3 +39,6 @@ build-*
 node_modules
 
 out/
+build/
+.cache/
+CMakeUserPresets.json
