@@ -198,12 +198,9 @@ public:
       unsigned char c = N->ch;
 
       if (iscntrl(c) || c == 32) {
-        char *temp_char = new char;
         for (int i = 0; i < 3; ++i) {
-          sprintf(temp_char, "%i", c % 8);
-          c = c - c % 8;
+          str = static_cast<char>('0' + c % 8) + str;
           c = c / 8;
-          str = (*temp_char) + str;
         }
         str = '/' + str;
       } else {
