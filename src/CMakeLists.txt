@@ -17,21 +17,41 @@ set(CMAKE_AUTOUIC ON)
 
 set(CXX_STANDARD 11)
 add_subdirectory(i18n)
+
+# Business logic shared by the app and the tests (no GUI dependencies).
+add_library(frogarchiver_core STATIC
+  huffmanencoding.cpp
+  huffmandecoding.cpp
+  huffmanencoding.h
+  huffmandecoding.h
+  huffmantree.h
+  prioqueue.h
+)
+set_target_properties(frogarchiver_core PROPERTIES AUTOMOC ON)
+target_include_directories(frogarchiver_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(frogarchiver_core PUBLIC Qt::Core)
+
+# Generated files (version.h, installer metadata, Windows resource) live in the build tree.
+set(FROG_GENERATED_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated)
+configure_file(version.h.in ${FROG_GENERATED_DIR}/version.h @ONLY)
+# config.xml contains the Qt Installer Framework variable @HomeDir@, which must survive configure_file.
+set(HomeDir "@HomeDir@")
+configure_file(config/config.xml.in ${FROG_GENERATED_DIR}/config.xml @ONLY)
+unset(HomeDir)
+configure_file(packages/org.berviantoleo.frogarchiver/packages.xml.in ${FROG_GENERATED_DIR}/packages.xml @ONLY)
+if(WIN32)
+    configure_file(FrogArchiver.rc.in ${FROG_GENERATED_DIR}/FrogArchiver.rc @ONLY)
+endif()
+
 add_executable(frogarchiver WIN32 MACOSX_BUNDLE
   main.cpp
   mainwindow.cpp
   about.cpp
-  huffmanencoding.cpp
-  huffmandecoding.cpp
   license.cpp
   extractwindow.cpp
   compresswindow.cpp
   mainwindow.h
   about.h
-  prioqueue.h
-  huffmantree.h
-  huffmanencoding.h
-  huffmandecoding.h
   license.h
   extractwindow.h
   compresswindow.h
@@ -43,9 +63,15 @@ add_executable(frogarchiver WIN32 MACOSX_BUNDLE
   FrogArchiver.qrc
 )
 
+target_include_directories(frogarchiver PRIVATE ${FROG_GENERATED_DIR})
+if(WIN32)
+    target_sources(frogarchiver PRIVATE ${FROG_GENERATED_DIR}/FrogArchiver.rc)
+endif()
+
 if(APPLE)
     set_target_properties(frogarchiver PROPERTIES
-      MACOSX_BUNDLE_BUNDLE_VERSION ${CMAKE_PROJECT_VERSION}
+      MACOSX_BUNDLE_BUNDLE_VERSION ${FROG_VERSION_NUMERIC}
+      MACOSX_BUNDLE_SHORT_VERSION_STRING ${FROG_VERSION}
     )
     install(TARGETS frogarchiver BUNDLE DESTINATION .)
     target_compile_options(frogarchiver PRIVATE -stdlib=libc++)
@@ -74,13 +100,13 @@ elseif(WIN32)
     )
 endif()
 
-target_link_libraries(frogarchiver PRIVATE Qt::Core Qt::Gui Qt::Widgets)
+target_link_libraries(frogarchiver PRIVATE frogarchiver_core Qt::Core Qt::Gui Qt::Widgets)
 
 #NOT SURE WHERE THESE SHOULD GO
 install (
   FILES
-    config/config.xml
-    packages/org.berviantoleo.frogarchiver/packages.xml
+    ${FROG_GENERATED_DIR}/config.xml
+    ${FROG_GENERATED_DIR}/packages.xml
   DESTINATION .
 )
 
@@ -93,7 +119,7 @@ set(CPACK_PACKAGE_HOMEPAGE_URL "https://github.com/berv-uni-project/Frog-Archive
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY ${CMAKE_PROJECT_DESCRIPTION})
 
 if(NOT CPACK_PACKAGE_VERSION)
-    set(CPACK_PACKAGE_VERSION ${CMAKE_PROJECT_VERSION})
+    set(CPACK_PACKAGE_VERSION ${FROG_VERSION_NUMERIC})
 endif()
 
 if(CMAKE_SYSTEM_NAME MATCHES "Windows")

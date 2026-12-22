@@ -33,6 +33,7 @@ CompressWindow::CompressWindow(QWidget *parent)
           [this] { ui->progressBar->setHidden(true); });
 
   connect(huffmanEncoding, &HuffmanEncoding::progressChanged, ui->textEdit, &QTextEdit::append);
+  connect(huffmanEncoding, &HuffmanEncoding::errorOccurred, ui->textEdit, &QTextEdit::append);
   connect(huffmanEncoding, &HuffmanEncoding::progressCounted, ui->progressBar, &QProgressBar::setValue);
   connect(huffmanEncoding, &HuffmanEncoding::setEnabled, ui->clearListButton, &QPushButton::setEnabled);
   connect(huffmanEncoding, &HuffmanEncoding::setEnabled, ui->embedButton, &QPushButton::setEnabled);

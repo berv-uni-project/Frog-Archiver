@@ -11,9 +11,6 @@ class HuffmanEncoding : public QThread {
   Q_OBJECT
 public:
   HuffmanEncoding();
-  static int bit_pos; // byte block (0-7)
-  static unsigned char temp_char;
-
   void setInputFile(QStringList input) { inf = input; }
 
   void setOutputFile(QString output) { of = output; }
@@ -25,6 +22,9 @@ public:
   void run() { encoder(); }
 
 private:
+  int bit_pos = 0; // byte block (0-7)
+  unsigned char temp_char = '\0';
+
   QStringList inf;
   QString of;
   int64_t totalsize;
@@ -40,4 +40,5 @@ signals:
   void progressChanged(QString info);
   void progressCounted(int progress);
   void setEnabled(bool enable);
+  void errorOccurred(QString message);
 };

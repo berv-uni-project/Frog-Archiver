@@ -1,6 +1,7 @@
 #pragma once
 
 #include <iostream>
+#include <stdexcept>
 #include <stdlib.h>
 using namespace std;
 
@@ -9,8 +10,8 @@ template <class Type> class Queue {
 public:
   Queue(int d = 2);     // ctor
   ~Queue();             // dtor
-  Queue(const Queue &); // cctor
-  const Queue &operator=(const Queue &);
+  Queue(const Queue &) = delete;            // not copyable
+  Queue &operator=(const Queue &) = delete; // not assignable
 
   void push(Type *);
   Type *pop();
@@ -45,12 +46,6 @@ template <class Type> Queue<Type>::Queue(int d) {
 // destructor to erase array
 template <class Type> Queue<Type>::~Queue(void) { delete[] arr; }
 
-// copy constructor
-template <class Type> Queue<Type>::Queue(const Queue &) {}
-
-template <class Type>
-const Queue<Type> &Queue<Type>::operator=(const Queue &) {}
-
 // add new element to array
 template <class Type> void Queue<Type>::push(Type *item) {
   if (isFull()) { // growing
@@ -73,8 +68,7 @@ template <class Type> void Queue<Type>::push(Type *item) {
 // pop first elemnt arr
 template <class Type> Type *Queue<Type>::pop() {
   if (isEmpty()) {
-    cout << "pop gagal!" << endl;
-    exit(1);
+    throw std::out_of_range("Queue is empty");
   }
 
   Type *rval = arr[0];
@@ -87,8 +81,7 @@ template <class Type> Type *Queue<Type>::pop() {
 
 template <class Type> Type *Queue<Type>::head() {
   if (isEmpty()) {
-    cout << "pop gagal!" << endl;
-    exit(1);
+    throw std::out_of_range("Queue is empty");
   }
 
   return arr[0];

@@ -1,0 +1,411 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `cmake/Version.cmake`": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904850466
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904862844
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904912618
+      }
+    ],
+    "1.2 Use the resolver in the root `CMakeLists.txt`": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904850831
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904921498
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904963466
+      }
+    ],
+    "2.1 Add templates and `configure_file` calls": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904850998
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904973378
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797905821187
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797905821282
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797905829415
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797905907337
+      }
+    ],
+    "2.2 Show the version in the application": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904851128
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797905911703
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797906302827
+      }
+    ],
+    "2.3 Set bundle and package versions": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904851252
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797905913290
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797906302327
+      }
+    ],
+    "3.1 Create `frogarchiver_core`": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904851350
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904923609
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904963854
+      }
+    ],
+    "4.1 Make the priority queue report errors": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904851419
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904864214
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904912202
+      }
+    ],
+    "4.2 Harden `HuffmanEncoding`": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904851500
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904975388
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797905036902
+      }
+    ],
+    "4.3 Harden `HuffmanDecoding`": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904851580
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904977313
+      },
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797905037472
+      }
+    ],
+    "4.4 Show codec errors in the windows": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904851704
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797905914618
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797906301129
+      }
+    ],
+    "5. Checkpoint: build and manual smoke": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904851788
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797906308992
+      }
+    ],
+    "6.1 Create `tests/CMakeLists.txt`": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904851868
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797905916865
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797906301809
+      }
+    ],
+    "6.2 Write `tests/support/generators.h`": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904851953
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797906310216
+      },
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797906444618
+      }
+    ],
+    "7.1 Write `tests/tst_prioqueue.cpp` example cases": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852078
+      }
+    ],
+    "7.2 Write property test for sorted drain": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852147
+      }
+    ],
+    "7.3 Write property test for head": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852229
+      }
+    ],
+    "8.1 Write `tests/tst_huffmantree.cpp` example cases": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852295
+      }
+    ],
+    "8.2 Write property test for setters and getters": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852374
+      }
+    ],
+    "8.3 Write property test for comparison operators": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852441
+      }
+    ],
+    "8.4 Write property test for code lookup": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852519
+      }
+    ],
+    "8.5 Write property test for character formatting": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852592
+      }
+    ],
+    "9.1 Write `tests/tst_codec.cpp` example and edge cases": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852667
+      }
+    ],
+    "9.2 Write property test for the compression round trip": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852748
+      }
+    ],
+    "9.3 Write property test for archive header structure": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852867
+      }
+    ],
+    "9.4 Write property test for progress": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904852937
+      }
+    ],
+    "9.5 Write property test for malformed archives": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904853017
+      }
+    ],
+    "10.1 Write `tests/tst_version.cpp` fixture cases": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904853091
+      }
+    ],
+    "10.2 Write property test for version parsing": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904853162
+      }
+    ],
+    "10.3 Write `tests/tst_about.cpp`": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904853244
+      }
+    ],
+    "10.4 Add smoke checks as a CTest case": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904853314
+      }
+    ],
+    "11.1 Update `.github/workflows/main.yml`": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904853401
+      }
+    ],
+    "11.2 Update `.github/workflows/release.yml`": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904853476
+      }
+    ],
+    "12. Final checkpoint": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904853577
+      }
+    ],
+    "1. Add the version resolver": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904963566
+      }
+    ],
+    "3. Split the business logic into a core library": [
+      {
+        "executionId": "6ff1b9e7-6990-4dec-b1ed-384c4b3709b5",
+        "chatSessionId": "sess_09ba4a56-e5e2-4802-a2b5-93e843045e8b",
+        "timestamp": 1797904963937
+      }
+    ],
+    "4. Fix defects that block testing": [
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797906301265
+      }
+    ],
+    "2. Propagate the version to every consumer": [
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797906302896
+      }
+    ],
+    "6. Add the test infrastructure": [
+      {
+        "executionId": "ce29da97-bf6c-424e-9418-e9d0d8122203",
+        "chatSessionId": "sess_8bee97d2-6df8-4c64-9a56-a1aeeca84b43",
+        "timestamp": 1797906444731
+      }
+    ]
+  }
+}

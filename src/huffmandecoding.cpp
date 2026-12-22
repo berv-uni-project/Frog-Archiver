@@ -1,5 +1,27 @@
 #include "huffmandecoding.h"
 
+#include <QFile>
+
+namespace {
+const size_t kMaxNameLength = 4096;
+
+/**
+ * Names must not be able to escape the destination directory.
+ */
+bool isSafeName(const string &name) {
+  if (name.empty() || name.size() > kMaxNameLength) {
+    return false;
+  }
+  if (name.find('/') != string::npos || name.find('\\') != string::npos) {
+    return false;
+  }
+  if (name.find("..") != string::npos) {
+    return false;
+  }
+  return true;
+}
+} // namespace
+
 /**
  * Empty constructor
  */
@@ -8,30 +30,23 @@ HuffmanDecoding::HuffmanDecoding() {
 }
 
 /**
- * Reader, to read file into end of file
+ * Reader, to read one bit from the stream.
  * @param infile stream of files to be read
- * @param bit_pos last position of reader
- * @param temp_char a char for checking position
- * @return a char in a position
+ * @param bit_pos position of the next bit in temp_char (0 = need a new byte)
+ * @param temp_char current byte
+ * @return 0 or 1, or 2 when the stream has no more data
  */
 unsigned char HuffmanDecoding::huffman_read(ifstream &infile, int &bit_pos,
                                             unsigned char &temp_char) {
-  unsigned char c;
-  c = (temp_char >> (7 - bit_pos)) % 2; // get bit from byte
-  ++bit_pos;
-  bit_pos = bit_pos % 8;
-
   if (bit_pos == 0) {
-    if (!infile.eof()) { // bisa aja gak ketemu eof di file yang bukan terakhir
-                         // soalnya multifile
-      temp_char = infile.get();
-    } else {
-      c = 2;
-      bit_pos = 0; // byte block (0-7)
-      temp_char = infile.get();
+    char b;
+    if (!infile.get(b)) {
+      return 2;
     }
+    temp_char = static_cast<unsigned char>(b);
   }
-
+  unsigned char c = (temp_char >> (7 - bit_pos)) & 1;
+  bit_pos = (bit_pos + 1) % 8;
   return c;
 }
 
@@ -51,109 +66,161 @@ void HuffmanDecoding::decoder() {
   ifstream infile(ifile.c_str(), ios::in | ios::binary);
 
   if (!infile) {
-    exit(1);
+    emit errorOccurred(tr("Cannot open archive : %1").arg(ifi));
+    emit setEnabled(true);
+    return;
   }
 
   char cc;
-  int number_of_file = infile.get();
+  if (!infile.get(cc)) {
+    emit errorOccurred(tr("Invalid archive : %1").arg(ifi));
+    emit setEnabled(true);
+    return;
+  }
+  int number_of_file = static_cast<unsigned char>(cc);
   int proccess = 0;
-  while (infile.get(cc)) {
-    // loop until eof in decoded file
 
+  for (int fileIndex = 0; fileIndex < number_of_file; ++fileIndex) {
     string ofile = directory.toStdString();
     ofile.append("/");
-    if (cc == '\\') {
-      infile.get(cc);
+    QString ofileQ;
+    bool outputCreated = false;
+
+    // Reports a failure, removes partial output and re-enables the UI.
+    auto fail = [&](const QString &message) {
+      if (outputCreated) {
+        QFile::remove(ofileQ);
+      }
+      emit errorOccurred(message);
+      emit setEnabled(true);
+    };
+
+    // name: '\' chars '\'
+    if (!infile.get(cc) || cc != '\\') {
+      fail(tr("Invalid archive : %1").arg(ifi));
+      return;
     }
-
-    while (cc != '\\') {
-      ofile += cc;
-      infile.get(cc);
+    string name;
+    bool terminated = false;
+    while (infile.get(cc)) {
+      if (cc == '\\') {
+        terminated = true;
+        break;
+      }
+      name += cc;
+      if (name.size() > kMaxNameLength) {
+        break;
+      }
     }
+    if (!terminated || !isSafeName(name)) {
+      fail(tr("Invalid file name in archive : %1").arg(ifi));
+      return;
+    }
+    ofile += name;
+    ofileQ = QString::fromStdString(ofile);
 
-    emit progressChanged(QString::fromStdString(ofile));
-    // prepare output file
-    ofstream outfile(ofile.c_str(), ios::out | ios::binary);
+    emit progressChanged(ofileQ);
 
-    // simpan frequensi dari input file
+    // frequency table: 256 x big-endian uint32
     unsigned int f[256];
-    char c;
-    unsigned char ch;
-    unsigned int j = 1;
-
     for (int i = 0; i < 256; ++i) {
-      // baca dan ubah 4 byte ke 32 bit;
       f[i] = 0;
-      for (int k = 3; k >= 0; --k) {
-        infile.get(c);
-        ch = c;
-        f[i] = f[i] + (ch * (j << (8 * k)));
+      for (int k = 0; k < 4; ++k) {
+        if (!infile.get(cc)) {
+          fail(tr("Archive is truncated : %1").arg(ifi));
+          return;
+        }
+        f[i] = (f[i] << 8) | static_cast<unsigned char>(cc);
       }
     }
 
-    // re-construct the Huffman tree
-    Queue<Tree> q(3); // use a 3-(priority)heap (again)
-    Tree *t1;
-    Tree *t2;
-    Tree *t_temp;
-
+    int leaves = 0;
+    int onlyChar = 0;
     for (int i = 0; i < 256; ++i) {
       if (f[i] > 0) {
-        // send freq-char pairs to the priority heap as Huffman trees
-        t1 = new Tree;
-        (*t1).set_freq(f[i]);
-        (*t1).set_char(static_cast<unsigned char>(i));
-        q.push(t1);
+        ++leaves;
+        onlyChar = i;
       }
     }
 
-    // construct the main Huffman Tree (as in Encoder func.)
+    ofstream outfile(ofile.c_str(), ios::out | ios::binary);
+    if (!outfile) {
+      fail(tr("Cannot open output file : %1").arg(ofileQ));
+      return;
+    }
+    outputCreated = true;
 
-    do {
-      t1 = q.pop();
-      if (!q.isEmpty()) {
-        // get the 2 lowest freq. H. trees and combine them into one
-        // and put back into the priority heap
-        t2 = q.pop();
-        t_temp = new Tree;
-        (*t_temp).set_freq((*t1).get_freq() + (*t2).get_freq());
-        (*t_temp).set_left((*t1).get_root());
-        (*t_temp).set_right((*t2).get_root());
-        q.push(t_temp);
+    if (leaves == 1) {
+      // single distinct byte: no bits are stored
+      const char c = static_cast<char>(onlyChar);
+      for (unsigned int n = f[onlyChar]; n > 0; --n) {
+        outfile.put(c);
       }
-    } while (!q.isEmpty()); // until all sub-trees combined into one
+    } else if (leaves > 1) {
+      // re-construct the Huffman tree
+      Queue<Tree> q(3); // use a 3-(priority)heap (again)
+      Tree *t1;
+      Tree *t2;
+      Tree *t_temp;
 
-    // baca huffman string dari input file;
-    // ubah ke char dan tulis di output file;
-    string str;
-    unsigned char ch2;
-    unsigned int total_chars = (*t1).get_freq();
-    int bit = 0;
-    unsigned char cs = infile.get();
-    while (total_chars > 0) {
-      str = ""; // current Huffman string
-      do {
-        // baca huffman string bit per bit
-        ch = huffman_read(infile, bit, cs);
-        if (ch == 0) {
-          str = str + '0';
-        } else if (ch == 1) {
-          str = str + '1';
+      for (int i = 0; i < 256; ++i) {
+        if (f[i] > 0) {
+          t1 = new Tree;
+          (*t1).set_freq(f[i]);
+          (*t1).set_char(static_cast<unsigned char>(i));
+          q.push(t1);
         }
-      } while (!(*t1).get_huf_char(str, ch2));
-      // continue until a char is found
+      }
 
-      // tuliskan char ke output file
-      outfile.put(static_cast<char>(ch2));
-      total_chars -= 1;
+      do {
+        t1 = q.pop();
+        if (!q.isEmpty()) {
+          t2 = q.pop();
+          t_temp = new Tree;
+          (*t_temp).set_freq((*t1).get_freq() + (*t2).get_freq());
+          (*t_temp).set_left((*t1).get_root());
+          (*t_temp).set_right((*t2).get_root());
+          q.push(t_temp);
+        }
+      } while (!q.isEmpty());
+
+      unsigned int total_chars = (*t1).get_freq();
+      int bit = 0;
+      unsigned char cs = 0;
+      bool ok = true;
+      while (total_chars > 0 && ok) {
+        auto *node = (*t1).get_root();
+        while (node->left || node->right) {
+          unsigned char b = huffman_read(infile, bit, cs);
+          if (b > 1) {
+            ok = false;
+            break;
+          }
+          node = b == 0 ? node->left : node->right;
+        }
+        if (!ok) {
+          break;
+        }
+        outfile.put(static_cast<char>(node->ch));
+        total_chars -= 1;
+      }
+      delete t1; // frees every node of the tree
+      if (!ok) {
+        outfile.close();
+        fail(tr("Archive is truncated : %1").arg(ifi));
+        return;
+      }
     }
 
     outfile.close();
-    QString outfilename;
-    outfilename = QString::fromStdString(ofile);
-    QFileInfo temp(outfilename);
+    if (outfile.fail()) {
+      fail(tr("Cannot write output file : %1").arg(ofileQ));
+      return;
+    }
+
+    QFileInfo temp(ofileQ);
     tempsize = tempsize + temp.size();
-    emit progressChanged(tr("Extract %1 finished").arg(outfilename));
+    emit progressChanged(tr("Extract %1 finished").arg(ofileQ));
     emit progressChanged(tr("Size : %1 byte ").arg(temp.size()));
     emit progressCounted(100 * proccess / number_of_file);
     proccess += 1;
