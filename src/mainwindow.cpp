@@ -87,7 +87,7 @@ void MainWindow::detectTranslations()
             QLocale locale = QLocale(appTranslator->language());
 
             if (!langCode.startsWith(QStringLiteral("en")) && !qtTranslator->load(locale, qt_, QString(), i18nDir.absolutePath())) {
-                if (!qtTranslator->load(locale, qt_, QString(), QLibraryInfo::location(QLibraryInfo::TranslationsPath))) {
+                if (!qtTranslator->load(locale, qt_, QString(), QLibraryInfo::path(QLibraryInfo::TranslationsPath))) {
                     qWarning() << "Can't find qt ts";
                 }
             }
@@ -102,7 +102,8 @@ void MainWindow::detectTranslations()
 
     for (const QString &translation : langList) {
         QTranslator translator;
-        translator.load(translation, i18nDir.absolutePath());
+        if (!translator.load(translation, i18nDir.absolutePath()))
+            continue;
         QString lang = translation.mid(13,2);
         auto langAction = ui->menuLanguage->addAction(translator.translate("MainWindow","TRANSLATE TO YOUR LANGUAGE NAME"));
         langAction->setData(lang);
@@ -126,8 +127,8 @@ void MainWindow::changeLanguage(QAction *action)
         QApplication::installTranslator(translation);
     action->setChecked(true);
     QTranslator *translator = new QTranslator(this);
-    translator->load(QString("FrogArchiver_%1.qm").arg(m_settings->value("language").toString()), QString("%1/i18n").arg(QCoreApplication::applicationDirPath()));
-    qApp->installTranslator(translator);
+    if (translator->load(QString("FrogArchiver_%1.qm").arg(m_settings->value("language").toString()), QString("%1/i18n").arg(QCoreApplication::applicationDirPath())))
+        qApp->installTranslator(translator);
 }
 
 void MainWindow::changeEvent(QEvent *e)

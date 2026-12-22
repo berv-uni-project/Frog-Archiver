@@ -24,14 +24,21 @@ jobs:
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v6
+        with:
+          # Full history and tags are needed so the version resolver can read v#.#.# tags
+          fetch-depth: 0
+          fetch-tags: true
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
+      - name: Configure
+        run: cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release -DFROG_BUILD_TESTS=ON
       - name: Build
-        run: |
-          cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release -DFROG_BUILD_TESTS=ON
-          cmake --build build  --config Release --target package
+        run: cmake --build build --config Release
+      # A failing test returns a non-zero exit code, which fails the job before packaging
       - name: Test
-        run: ctest --test-dir build --build-config Release --output-on-failure
+        run: ctest --test-dir build -C Release --output-on-failure
+      - name: Package
+        run: cmake --build build --config Release --target package
       # ship artifacts each os
       - uses: actions/upload-artifact@v7
         with:

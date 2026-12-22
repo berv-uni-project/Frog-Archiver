@@ -210,6 +210,30 @@ p, li { white-space: pre-wrap; }
         <source>Extract Success</source>
         <translation>Extract Success</translation>
     </message>
+    <message>
+        <source>Cannot open archive : %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Invalid archive : %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Invalid file name in archive : %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Archive is truncated : %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot open output file : %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot write output file : %1</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>HuffmanEncoding</name>
@@ -248,6 +272,14 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Compress Success</source>
         <translation>Compress Success</translation>
+    </message>
+    <message>
+        <source>Cannot open output file : %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot open input file : %1</source>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>

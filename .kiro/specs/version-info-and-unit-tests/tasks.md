@@ -66,7 +66,7 @@ The work has two parts. First, resolve the version once in CMake and feed it to 
     - Connect `errorOccurred` to the message area in `CompressWindow` and `ExtractWindow`
     - _Requirements: 7.7_
 
-- [-] 5. Checkpoint: build and manual smoke
+- [x] 5. Checkpoint: build and manual smoke
   - Build the app on the local platform, compress and extract a text file, a single-byte-repeated file, and an empty file
   - Confirm the About dialog version matches `git describe`
   - Ensure all tests pass, ask the user if questions arise.
@@ -83,78 +83,78 @@ The work has two parts. First, resolve the version once in CMake and feed it to 
     - Add a `QTemporaryDir` wrapper so every test cleans its own files
     - _Requirements: 3.6_
 
-- [ ] 7. Priority queue tests
-  - [~] 7.1 Write `tests/tst_prioqueue.cpp` example cases
+- [x] 7. Priority queue tests
+  - [x] 7.1 Write `tests/tst_prioqueue.cpp` example cases
     - Cover push to empty, empty after last pop, and `pop` and `head` throwing on an empty queue
     - _Requirements: 4.2, 4.3, 7.6_
-  - [~] 7.2 Write property test for sorted drain
+  - [x] 7.2 Write property test for sorted drain
     - **Property 2: Queue drains in sorted order**
     - **Validates: Requirements 4.1, 4.3, 4.4, 4.5, 4.6**
-  - [~] 7.3 Write property test for head
+  - [x] 7.3 Write property test for head
     - **Property 3: Head is the minimum and does not remove**
     - **Validates: Requirements 4.7**
 
-- [ ] 8. Huffman tree tests
-  - [~] 8.1 Write `tests/tst_huffmantree.cpp` example cases
+- [x] 8. Huffman tree tests
+  - [x] 8.1 Write `tests/tst_huffmantree.cpp` example cases
     - Cover a new tree with frequency 0 and no children, known codes for a small tree, and `get_huf_char` returning false for an internal node
     - _Requirements: 5.1, 5.4, 5.6_
-  - [~] 8.2 Write property test for setters and getters
+  - [x] 8.2 Write property test for setters and getters
     - **Property 4: Tree setters and getters round trip**
     - **Validates: Requirements 5.2**
-  - [~] 8.3 Write property test for comparison operators
+  - [x] 8.3 Write property test for comparison operators
     - **Property 5: Tree comparison follows frequency**
     - **Validates: Requirements 5.3**
-  - [~] 8.4 Write property test for code lookup
+  - [x] 8.4 Write property test for code lookup
     - **Property 6: Code lookup round trip**
     - **Validates: Requirements 5.4, 5.5**
-  - [~] 8.5 Write property test for character formatting
+  - [x] 8.5 Write property test for character formatting
     - **Property 7: Character formatting**
     - **Validates: Requirements 5.7, 5.8**
 
-- [ ] 9. Encoder and decoder tests
-  - [~] 9.1 Write `tests/tst_codec.cpp` example and edge cases
+- [x] 9. Encoder and decoder tests
+  - [x] 9.1 Write `tests/tst_codec.cpp` example and edge cases
     - Cover repetitive text shrinking, all 256 byte values, one repeated byte, a one-byte file, an empty file, completion signals for both classes, and the error cases for unopenable input, output, and archive
     - Use `QSignalSpy` and call `encoder()` and `decoder()` directly so tests need no thread
     - _Requirements: 6.3, 6.4, 6.5, 6.6, 6.7, 6.9, 7.1, 7.2, 7.3, 7.4, 7.7_
-  - [~] 9.2 Write property test for the compression round trip
+  - [x] 9.2 Write property test for the compression round trip
     - **Property 8: Compression round trip**
     - **Validates: Requirements 6.1, 6.2, 6.3, 6.4, 6.5**
-  - [~] 9.3 Write property test for archive header structure
+  - [x] 9.3 Write property test for archive header structure
     - **Property 9: Archive header structure**
     - **Validates: Requirements 6.10, 6.11**
-  - [~] 9.4 Write property test for progress
+  - [x] 9.4 Write property test for progress
     - **Property 10: Progress is monotonic**
     - **Validates: Requirements 6.7, 6.8**
-  - [~] 9.5 Write property test for malformed archives
+  - [x] 9.5 Write property test for malformed archives
     - **Property 11: Malformed archives never terminate the process**
     - **Validates: Requirements 7.4, 7.5, 7.7**
 
-- [ ] 10. Version and packaging tests
-  - [~] 10.1 Write `tests/tst_version.cpp` fixture cases
+- [x] 10. Version and packaging tests
+  - [x] 10.1 Write `tests/tst_version.cpp` fixture cases
     - Create temporary git repositories for a tagged commit, a commit after a tag, no tags, and only non-matching tags, and check the resolved version and fallback; skip when git is missing
     - Cover the no-git case with `CMAKE_DISABLE_FIND_PACKAGE_Git=ON` and check the configure status line
     - _Requirements: 1.4, 1.5, 1.6, 1.7, 1.8, 8.5_
-  - [~] 10.2 Write property test for version parsing
+  - [x] 10.2 Write property test for version parsing
     - Drive `frog_parse_git_describe` and `frog_format_version` through `cmake -P` with generated describe strings
     - **Property 1: Version parsing and formatting**
     - **Validates: Requirements 1.1, 1.2, 1.3**
-  - [~] 10.3 Write `tests/tst_about.cpp`
+  - [x] 10.3 Write `tests/tst_about.cpp`
     - Set an application version, construct `About` offscreen, and check the label text
     - _Requirements: 2.4_
-  - [~] 10.4 Add smoke checks as a CTest case
+  - [x] 10.4 Add smoke checks as a CTest case
     - Check that `about.ui` has no digit-based version text, that `FrogArchiver.pro` has no `VERSION` line, that the generated `version.h`, `config.xml`, and `packages.xml` contain the resolved version, and that the generated `version.h` is under the build directory
     - _Requirements: 2.1, 2.2, 2.5, 2.9, 2.10_
 
-- [ ] 11. Update CI
-  - [~] 11.1 Update `.github/workflows/main.yml`
+- [x] 11. Update CI
+  - [x] 11.1 Update `.github/workflows/main.yml`
     - Set `fetch-depth: 0` and `fetch-tags: true` on checkout
     - Configure with `-DFROG_BUILD_TESTS=ON`, run `ctest --test-dir build -C Release --output-on-failure` before packaging, and let a test failure fail the job
     - _Requirements: 8.1, 8.2, 8.3_
-  - [~] 11.2 Update `.github/workflows/release.yml`
+  - [x] 11.2 Update `.github/workflows/release.yml`
     - Set `fetch-depth: 0` and `fetch-tags: true` on checkout, run the tests, and add a step that checks the package file name contains the numeric part of the pushed tag
     - _Requirements: 8.1, 8.2, 8.3, 8.4_
 
-- [~] 12. Final checkpoint
+- [x] 12. Final checkpoint
   - Run the full CTest suite locally, confirm CI passes on all three operating systems, and confirm a `v*` tag produces matching package versions
   - Ensure all tests pass, ask the user if questions arise.
 
