@@ -30,6 +30,8 @@ jobs:
           fetch-tags: true
       - name: Install Qt
         uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.10.*'
       - name: Configure
         run: cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release -DFROG_BUILD_TESTS=ON
       - name: Build
